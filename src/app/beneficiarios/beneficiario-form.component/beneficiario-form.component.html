@@ -1,0 +1,43 @@
+<div class="form-container">
+  <h2>{{ isEdit ? 'Editar Beneficiario' : 'Nuevo Beneficiario' }}</h2>
+
+  <form (ngSubmit)="save()" #form="ngForm">
+    <div class="form-group">
+      <label>DNI</label>
+      <input name="dni" [(ngModel)]="beneficiario.dni" required />
+    </div>
+
+    <div class="form-group">
+      <label>Nombres</label>
+      <input name="nombres" [(ngModel)]="beneficiario.nombres" required />
+    </div>
+
+    <div class="form-group">
+      <label>Edad</label>
+      <input type="number" name="edad" [(ngModel)]="beneficiario.edad" min="0" />
+    </div>
+
+    <div class="form-group">
+      <label>Dirección</label>
+      <input name="direccion" [(ngModel)]="beneficiario.direccion" />
+    </div>
+
+    <div class="form-group">
+      <label>Distrito</label>
+      <input name="distrito" [(ngModel)]="beneficiario.distrito" />
+    </div>
+
+    <div class="form-group">
+      <label>Estado de Pago</label>
+      <select name="estadoPago" [(ngModel)]="beneficiario.estadoPago">
+        <option value="PENDIENTE">Pendiente</option>
+        <option value="PAGADO">Pagado</option>
+        <option value="EN_PROCESO">En proceso</option>
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">
+      {{ isEdit ? 'Actualizar' : 'Guardar' }}
+    </button>
+  </form>
+</div>

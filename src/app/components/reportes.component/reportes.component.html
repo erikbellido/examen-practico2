@@ -1,0 +1,29 @@
+<div class="report-container">
+  <h2>Reportes de Beneficiarios</h2>
+
+  <div class="buttons">
+    <button (click)="exportToExcel()">📊 Exportar a Excel</button>
+    <button (click)="exportToPdf()">🧾 Exportar a PDF</button>
+  </div>
+
+  <div class="chart-section" *ngIf="chartData">
+    <p-chart type="pie" [data]="chartData" [options]="chartOptions"></p-chart>
+  </div>
+
+  <div class="table-section">
+    <table>
+      <thead>
+        <tr>
+          <th>Estado de Pago</th>
+          <th>Cantidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of totalPorEstado">
+          <td>{{ e.estadoPago }}</td>
+          <td>{{ e.cantidad }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="list-container">
+  <h2>Lista de Beneficiarios</h2>
+
+  <div class="filtros">
+    <input
+      type="text"
+      placeholder="Filtrar por distrito..."
+      [(ngModel)]="distritoFiltro"
+    />
+    <select [(ngModel)]="estadoPagoFiltro">
+      <option value="">Todos</option>
+      <option value="PENDIENTE">Pendiente</option>
+      <option value="PAGADO">Pagado</option>
+      <option value="EN_PROCESO">En proceso</option>
+    </select>
+    <button (click)="aplicarFiltros()">Filtrar</button>
+    <button class="sec" (click)="limpiarFiltros()">Limpiar</button>
+    <button class="new" (click)="nuevo()">Nuevo</button>
+  </div>
+
+  <table *ngIf="beneficiarios.length > 0; else noData">
+    <thead>
+      <tr>
+        <th>DNI</th>
+        <th>Nombres</th>
+        <th>Edad</th>
+        <th>Distrito</th>
+        <th>Estado Pago</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let b of beneficiarios">
+        <td>{{ b.dni }}</td>
+        <td>{{ b.nombres }}</td>
+        <td>{{ b.edad }}</td>
+        <td>{{ b.distrito }}</td>
+        <td>{{ b.estadoPago }}</td>
+        <td>
+          <button (click)="editar(b.id!)">Editar</button>
+          <button class="danger" (click)="eliminar(b.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noData>
+    <p class="no-data">No se encontraron beneficiarios.</p>
+  </ng-template>
+</div>

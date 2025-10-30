@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <div class="navbar-brand">Pensión 65</div>
+
+  <ul class="navbar-links" *ngIf="isLoggedIn()">
+    <li><a routerLink="/beneficiarios">Beneficiarios</a></li>
+    <li><a routerLink="/reportes">Reportes</a></li>
+    <li><a routerLink="/beneficiarios/nuevo">Registrar</a></li>
+  </ul>
+
+  <div class="navbar-user" *ngIf="usuario">
+    <span>👤 {{ usuario.username }} ({{ usuario.role }})</span>
+    <button (click)="logout()">Cerrar sesión</button>
+  </div>
+</nav>
+
+<!-- 🔽 Aquí se mostrará el contenido de las rutas hijas -->
+<div class="page-content">
+  <router-outlet></router-outlet>
+</div>
