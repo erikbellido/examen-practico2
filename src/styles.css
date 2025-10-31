@@ -1,1 +1,301 @@
-/* You can add global styles to this file, and also import other style files */
+/* * === ESTILOS PARA APP.COMPONENT.CSS ===
+ * Estos estilos darán formato al 'cascarón' de tu aplicación 
+ * (la barra de navegación y el contenedor del contenido).
+*/
+@import "primeicons/primeicons.css";
+
+/*
+ * 1. Estilo del componente anfitrión (:host)
+ * Le damos el fondo oscuro y la fuente a toda la app.
+*/
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh; /* Asegura que cubra toda la altura */
+  background: linear-gradient(135deg, #1a2238, #2c3e50);
+  background-attachment: fixed;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* * 2. Barra de Navegación (Navbar)
+ * Oscura, fija en la parte superior y con sombra.
+*/
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 70px; /* Altura fija */
+  padding: 0 40px;
+  background: rgba(26, 34, 56, 0.8); /* Fondo oscuro semi-transparente */
+  backdrop-filter: blur(10px); /* Efecto 'frosted glass' */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  
+  /* Fijo en la parte superior */
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  
+  box-sizing: border-box; /* Para que el padding no afecte el ancho */
+}
+
+/* 3. Marca/Logo de la Navbar */
+.navbar-brand {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(66, 165, 245, 0.4);
+  text-decoration: none;
+}
+
+/* 4. Lista de Enlaces */
+.navbar-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-links a {
+  color: #d0d0d0; /* Color sutil */
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  padding-bottom: 5px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Efecto de línea inferior en hover */
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%; /* Inicia en el centro */
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: #42a5f5; /* Azul de acento */
+  transition: width 0.3s ease;
+}
+
+.navbar-links a:hover {
+  color: #ffffff;
+}
+
+.navbar-links a:hover::after {
+  width: 100%;
+}
+
+/* * Angular añade la clase 'active' al enlace de la ruta actual.
+ * La usamos para destacar el enlace activo.
+*/
+.navbar-links a.active {
+  color: #42a5f5;
+  font-weight: 600;
+}
+
+.navbar-links a.active::after {
+  width: 100%;
+  background: #42a5f5;
+}
+
+
+/* 5. Información de Usuario y Logout */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-user span {
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Botón de Cerrar Sesión (Rojo para destacar la acción) */
+.navbar-user button {
+  background: transparent;
+  border: 2px solid #ff5252;
+  color: #ff5252;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.navbar-user button:hover {
+  background: #ff5252;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255, 82, 82, 0.3);
+}
+
+/* * 6. Contenedor del Contenido (Router Outlet)
+ * Esto es MUY IMPORTANTE.
+ * Le da un padding superior para que el contenido
+ * no quede oculto *detrás* de la navbar fija.
+*/
+.page-content {
+  padding-top: 90px; /* 70px de la navbar + 20px de espacio */
+  padding-left: 40px;
+  padding-right: 40px;
+  padding-bottom: 40px;
+  
+  /* Color de texto base para todas las páginas */
+  color: #ffffff;
+}
+
+
+/*
+ * === ESTILOS PARA BENEFICIARIO-FORM.COMPONENT.CSS ===
+ * Estilos para el formulario 'Nuevo/Editar' (Versión para fondo claro/blanco).
+*/
+
+/* 1. Contenedor Principal del Formulario */
+.form-container {
+  max-width: 800px;
+  margin: 20px auto; /* Centrado y con espacio superior */
+  padding: 35px 40px;
+  
+  /* Fondo blanco sólido con borde sutil */
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #100808; /* Borde gris claro */
+  
+  /* Sombra moderna para que 'flote' sobre el fondo blanco */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  
+  /* Animación */
+  animation: fadeInForm 0.7s ease-out;
+}
+
+@keyframes fadeInForm {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. Título del Formulario */
+h2 {
+  /* Color oscuro para el texto (azul de tu tema) */
+  color: #0d47a1; 
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 30px;
+  text-align: center;
+  font-size: 1.8rem;
+}
+
+/* 3. Agrupador de Formulario (Label + Input) */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* 4. Etiquetas */
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #58616a; /* Texto gris oscuro */
+  font-size: 0.95rem;
+}
+
+/* 5. Inputs y Select (Estilo unificado para fondo claro) */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+select {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  color: #212529; /* Texto de input oscuro */
+  
+  /* Fondo de input blanco */
+  background: #d0caca; 
+  border: 1px solid #ced4da; /* Borde estándar */
+  
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-sizing: border-box; /* Importante para que el padding no rompa el ancho */
+}
+
+/* Estilo específico para el <select> */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  /* Flecha personalizada (SVG con color oscuro) */
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-13%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2013l128%20128c3.6%203.6%207.8%205.4%2013%205.4s9.4-1.8%2013-5.4l128-128c3.6-3.6%205.4-7.8%205.4-13%200-4.8-1.8-9.2-5.4-12.8z%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 14px top 50%;
+  background-size: 12px auto;
+  padding-right: 40px; /* Espacio para la flecha */
+}
+
+/* Opciones del select (para que se vean en modo claro) */
+select option {
+  background: #9d9797;
+  color: #212529;
+}
+
+/* Efecto de Foco para inputs y select */
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+select:focus {
+  border-color: #42a5f5; /* Borde azul al enfocar */
+  /* Sombra de foco moderna */
+  box-shadow: 0 0 0 0.2rem rgba(2, 3, 3, 0.25);
+  outline: none;
+}
+
+/* 6. Botón de Guardar/Actualizar */
+button[type="submit"] {
+  width: 100%;
+  padding: 14px; /* Un poco más grande */
+  margin-top: 20px;
+  background: linear-gradient(90deg, #1976d2, #2196f3);
+  color: #060505;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase; /* MAYÚSCULAS */
+  letter-spacing: 0.5px;
+}
+
+button[type="submit"]:hover {
+  background: linear-gradient(90deg, #1565c0, #1e88e5);
+  transform: translateY(-2px); /* Efecto levantar */
+  box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+}
+
+/* 7. Estilo del Botón Deshabilitado */
+button[type="submit"]:disabled {
+  background: #bcc5c9; /* Color gris más claro para fondo blanco */
+  color: #4b5155;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 8. Responsive (para que el formulario se vea bien en móviles) */
+@media (max-width: 900px) {
+  .form-container {
+    margin: 20px; /* Menos margen en pantallas pequeñas */
+    padding: 30px 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); /* Sombra más sutil en móvil */
+  }
+}
+
+body{
+    background-color: #1a2238;
+}

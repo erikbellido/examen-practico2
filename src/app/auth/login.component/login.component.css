@@ -1,44 +1,195 @@
+/*
+ * === ESTILOS PARA EL LOGIN DE PENSIÓN 65 ===
+ * Reemplaza todo el contenido de tu 'login.component.css' con esto.
+ */
+
+/* 1. IMPORTACIÓN DE ICONOS (¡Importante para que se vean!) */
+@import "primeicons/primeicons.css";
+
+/* 2. FONDO OSCURO Y GENERALES */
+.login-page {
+  /* Fondo oscuro con un gradiente sutil */
+  background: linear-gradient(135deg, #1a2238, #2c3e50);
+  background-attachment: fixed;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Evita barras de scroll innecesarias */
+}
+
+/* 3. CAJA DE LOGIN (Efecto "Frosted Glass") */
 .login-container {
-  max-width: 400px;
-  margin: 100px auto;
-  padding: 30px;
-  border-radius: 10px;
-  background-color: #fff;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 35px;
+  
+  /* El efecto de vidrio semitransparente */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px); /* Para Safari */
+  
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  
+  /* Animación de entrada */
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 4. LOGO Y TÍTULO */
+.login-header {
+  margin-bottom: 25px;
+}
+
+.logo {
+  width: 80px; /* Un poco más grande */
+  height: 80px;
+  border-radius: 50%; /* Logo circular */
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
 }
 
 h2 {
-  text-align: center;
-  color: #1976d2;
+  color: #ffffff; /* Texto blanco */
+  font-weight: 600;
+  margin: 0;
 }
 
+/* 5. FORMULARIO (Inputs y Labels) */
 label {
   display: block;
-  margin-top: 10px;
-  font-weight: bold;
+  margin-top: 15px;
+  text-align: left;
+  font-weight: 500;
+  color: #d0d0d0; /* Texto gris claro */
 }
 
-input {
+input[type="text"],
+input[type="password"] {
   width: 100%;
-  padding: 8px;
-  margin-top: 4px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 12px 14px;
+  margin-top: 8px;
+  font-size: 15px;
+  color: #ffffff; /* Texto del input blanco */
+  
+  /* Fondo de input transparente */
+  background: rgba(255, 255, 255, 0.15); 
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  
+  /* Para navegadores que autocompletan */
+  -webkit-box-shadow: 0 0 0 30px #2a3a53 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
 
-button {
+input:focus {
+  border-color: #42a5f5; /* Borde azul al enfocar */
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 8px rgba(66, 165, 245, 0.5);
+  outline: none;
+}
+
+/* 6. BOTÓN DE LOGIN */
+button[type="submit"] {
   width: 100%;
-  padding: 10px;
-  margin-top: 20px;
-  background-color: #1976d2;
-  color: white;
+  padding: 12px;
+  margin-top: 25px;
+  background: linear-gradient(90deg, #1976d2, #2196f3);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
+button[type="submit"]:hover {
+  background: linear-gradient(90deg, #1565c0, #1e88e5);
+  transform: translateY(-2px); /* Efecto levantar */
+  box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+}
+
+/* 7. MENSAJE DE ERROR */
 .error {
-  color: red;
+  color: #ff5252; /* Rojo brillante */
   text-align: center;
-  margin-top: 10px;
+  margin-top: 15px;
+  font-weight: 500;
+  background-color: rgba(255, 82, 82, 0.15); /* Fondo rojo transp. */
+  border: 1px solid rgba(255, 82, 82, 0.3);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* 8. REDES SOCIALES E ICONOS */
+.social-login {
+  margin-top: 30px;
+}
+
+.social-login p {
+  color: #d0d0d0;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 25px; /* Más espacio */
+}
+
+.social-icons a {
+  font-size: 28px; /* Iconos más grandes */
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+/* Colores de marca para los iconos */
+.facebook { color: #1877f2; }
+.twitter { color: #1da1f2; }
+.youtube { color: #ff0000; }
+
+.social-icons a:hover {
+  transform: scale(1.25) rotate(5deg); /* Efecto hover */
+  opacity: 1;
+}
+
+/* 9. PIE DE PÁGINA */
+.login-footer {
+  margin-top: 30px;
+  font-size: 13px;
+  color: #a0a0a0; /* Gris más sutil */
+  opacity: 0.8;
+}
+
+/* 10. RESPONSIVE (para celulares) */
+@media (max-width: 500px) {
+  .login-page {
+    align-items: flex-start; /* Alinear arriba en móviles */
+  }
+  .login-container {
+    margin: 20px;
+    padding: 30px 20px;
+    width: auto;
+  }
+  .logo {
+    width: 70px;
+    height: 70px;
+  }
+  h2 {
+    font-size: 1.4rem;
+  }
 }

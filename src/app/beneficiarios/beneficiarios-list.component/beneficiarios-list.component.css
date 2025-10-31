@@ -1,77 +1,235 @@
+/*
+ * === ESTILOS PARA BENEFICIARIOS-LIST.COMPONENT.CSS ===
+ * Estilos para la tabla/lista de beneficiarios (Versión para fondo claro/blanco).
+*/
+
+/* 1. Contenedor Principal de la Lista */
 .list-container {
-  padding: 20px 40px;
+  max-width: 1200px; /* Más ancho para la tabla */
+  margin: 20px auto;
+  padding: 35px 40px;
+  
+  /* Mismo estilo de 'tarjeta' flotante que el formulario */
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  
+  /* Animación */
+  animation: fadeInList 0.7s ease-out;
 }
 
+@keyframes fadeInList {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. Título de la Lista */
 h2 {
-  text-align: center;
-  color: #1976d2;
-  margin-bottom: 20px;
+  color: #0d47a1;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 30px;
+  text-align: left; /* Alineado a la izquierda */
+  font-size: 1.8rem;
 }
 
+/* 3. Barra de Filtros */
 .filtros {
   display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
+  flex-wrap: wrap; /* Para que se vea bien en móviles */
+  gap: 15px; /* Espacio entre elementos */
+  margin-bottom: 30px;
+  align-items: center;
 }
 
-.filtros input,
+/* Estilo para inputs y selects en la barra de filtros */
+.filtros input[type="text"],
 .filtros select {
-  padding: 6px 8px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: #212529;
+  background: #f8f9fa; /* Fondo gris muy claro */
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  flex-grow: 1; /* Para que ocupen espacio disponible */
+  min-width: 200px; /* Ancho mínimo */
 }
 
+.filtros input[type="text"]:focus,
+.filtros select:focus {
+  border-color: #42a5f5;
+  box-shadow: 0 0 0 0.2rem rgba(66, 165, 245, 0.25);
+  outline: none;
+  background: #ffffff;
+}
+
+/* 4. Botones de Filtros */
 .filtros button {
-  padding: 7px 12px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-.filtros button.new {
-  background: #1976d2;
-  color: white;
+/* Botón Primario (Filtrar) */
+.filtros button {
+  background: linear-gradient(90deg, #1976d2, #2196f3);
+  color: #fff;
+}
+.filtros button:hover {
+  background: linear-gradient(90deg, #1565c0, #1e88e5);
+  transform: translateY(-2px);
 }
 
+/* Botón Secundario (Limpiar) */
 .filtros button.sec {
-  background: #90a4ae;
-  color: white;
+  background: #6c757d;
+  color: #fff;
+}
+.filtros button.sec:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
 }
 
+/* Botón Nuevo (Verde) */
+.filtros button.new {
+  background: #28a745;
+  color: #fff;
+  margin-left: auto; /* Empuja este botón a la derecha */
+}
+.filtros button.new:hover {
+  background: #218838;
+  transform: translateY(-2px);
+}
+
+
+/* 5. Estilo de la Tabla */
 table {
   width: 100%;
-  border-collapse: collapse;
-  background: white;
+  border-collapse: collapse; /* Bordes limpios */
+  margin-top: 20px;
+  font-size: 15px;
 }
 
-th,
-td {
-  border: 1px solid #ddd;
-  padding: 8px;
-  text-align: left;
+/* Encabezado de la Tabla */
+thead tr {
+  background-color: #f4f6f8; /* Fondo de encabezado */
+  border-bottom: 2px solid #dee2e6;
 }
 
 th {
-  background-color: #e3f2fd;
+  padding: 15px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #343a40;
 }
 
-button {
-  margin-right: 5px;
-  padding: 5px 10px;
-  border-radius: 4px;
+/* Cuerpo de la Tabla */
+tbody tr {
+  border-bottom: 1px solid #e9ecef; /* Línea separadora */
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:last-of-type {
+  border-bottom: 2px solid #dee2e6; /* Línea final más gruesa */
+}
+
+/* Efecto hover en las filas */
+tbody tr:hover {
+  background-color: #f8f9fa; /* Sombreado sutil al pasar el mouse */
+}
+
+td {
+  padding: 14px 12px;
+  color: #495057;
+  vertical-align: middle; /* Centrado vertical */
+}
+
+/* 6. Botones de Acciones en la Tabla */
+td:last-child {
+  display: flex;
+  gap: 10px;
+}
+
+td button {
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
   border: none;
-  background-color: #1976d2;
-  color: white;
+  border-radius: 6px;
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-button.danger {
+/* Botón Editar (Azul) */
+td button {
+  background-color: #1976d2;
+  color: #fff;
+}
+td button:hover {
+  background-color: #1565c0;
+}
+
+/* Botón Eliminar (Rojo) */
+td button.danger {
   background-color: #d32f2f;
+  color: #fff;
+}
+td button.danger:hover {
+  background-color: #c62828;
 }
 
+/* 7. Mensaje de "No hay datos" */
 .no-data {
   text-align: center;
-  color: #666;
-  margin-top: 30px;
+  margin-top: 40px;
+  font-size: 1.1rem;
+  color: #6c757d;
+  font-style: italic;
+}
+
+/* 8. Responsive */
+@media (max-width: 900px) {
+  .list-container {
+    margin: 20px;
+    padding: 25px 20px;
+  }
+  
+  .filtros {
+    flex-direction: column; /* Apila los filtros en móvil */
+    align-items: stretch; /* Ocupan todo el ancho */
+  }
+  
+  .filtros button.new {
+    margin-left: 0; /* Quita el margen en móvil */
+    margin-top: 10px;
+  }
+
+  /* Ocultar columnas menos importantes en móvil (opcional) */
+  table th:nth-child(3), /* Oculta Edad */
+  table td:nth-child(3) {
+    display: none;
+  }
+  
+  table th:nth-child(4), /* Oculta Distrito */
+  table td:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 500px) {
+  /* En pantallas muy pequeñas, ocultamos más */
+  table th:nth-child(2), /* Oculta Nombres */
+  table td:nth-child(2) {
+    display: none;
+  }
+  
+  td:last-child {
+    flex-direction: column; /* Apila botones de acción */
+  }
 }
